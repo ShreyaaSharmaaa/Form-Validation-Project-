@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registration Form</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <!-- Star layers -->
+  <div class="stars"></div>
+  <div class="stars2"></div>
+  <div class="stars3"></div>
+
+  <div class="form-container">
+    <!-- Added onsubmit to trigger validation -->
+    <form id="registrationForm" action="#" method="POST" onsubmit="return validateForm(event)">
+      <h2>Welcome</h2>
+
+      <!-- Full Name input with onchange validation -->
+      <label for="fullname">Full Name</label>
+      <input type="text" id="fullname" name="fullname" required onchange="validateField(this)">
+      <small class="error-message"></small>
+
+      <!-- Email input with onchange validation -->
+      <label for="email">Email ID</label>
+      <input type="email" id="email" name="email" required onchange="validateField(this)">
+      <small class="error-message"></small>
+
+      <!-- Phone input with onchange validation -->
+      <label for="phone">Phone Number</label>
+      <input type="tel" id="phone" name="phone" pattern="[0-9]{10}" required onchange="validateField(this)">
+      <small class="error-message"></small>
+
+      <!-- Password input with eye toggle + onchange validation -->
+      <label for="password">Password</label>
+      <div class="password-container">
+        <input type="password" id="password" name="password" required onchange="validateField(this)">
+        <span class="toggle-password" onclick="togglePassword('password')">👁</span>
+      </div>
+      <small class="error-message"></small>
+
+      <!-- Confirm Password input with eye toggle + onchange validation -->
+      <label for="confirmPassword">Confirm Password</label>
+      <div class="password-container">
+        <input type="password" id="confirmPassword" name="confirmPassword" required onchange="validateField(this)">
+        <span class="toggle-password" onclick="togglePassword('confirmPassword')">👁</span>
+      </div>
+      <small class="error-message"></small>
+
+      <!-- Submit button -->
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+  <!-- Popup message for successful registration -->
+  <div id="successPopup" class="popup">
+    🎉 Successfully Registered!
+  </div>
+</body>
+</html>
